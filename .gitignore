@@ -1,0 +1,39 @@
+# Node
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+dist-ssr/
+*.local
+
+# Python
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+**/venv/
+**/.venv/
+pip-log.txt
+pip-delete-this-directory.txt
+*.db
+*.sqlite3
+**/privacy_guard.db
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDEs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

@@ -1,0 +1,1 @@
+Account Statement: John Smith, Card: 4532123456789876, Email: john.smith@outlook.com, SSN: 000-12-3456

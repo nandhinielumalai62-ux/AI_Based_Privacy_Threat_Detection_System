@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #060913;
+    font-family: 'Inter', 'Outfit', sans-serif;
+    overflow-x: hidden;
+    position: relative;
+  }
+  
+  /* Cyber grid background decoration */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-image: radial-gradient(rgba(0, 242, 254, 0.08) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+    z-index: -1;
+  }
+  
+  h1, h2, h3, .font-cyber {
+    font-family: 'Orbitron', 'Outfit', sans-serif;
+    letter-spacing: 0.05em;
+  }
+}
+
+@layer components {
+  /* Glassmorphism cyber-panels */
+  .cyber-panel {
+    background: rgba(13, 20, 38, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 242, 254, 0.15);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .cyber-panel:hover {
+    border-color: rgba(0, 242, 254, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(0, 242, 254, 0.05), 0 0 15px rgba(0, 242, 254, 0.08);
+  }
+  
+  .cyber-panel-red {
+    background: rgba(28, 12, 16, 0.65);
+    border-color: rgba(255, 59, 48, 0.2);
+  }
+  
+  .cyber-panel-red:hover {
+    border-color: rgba(255, 59, 48, 0.45);
+    box-shadow: 0 8px 32px 0 rgba(255, 59, 48, 0.05), 0 0 15px rgba(255, 59, 48, 0.12);
+  }
+  
+  /* Cyber input styles */
+  .cyber-input {
+    background: rgba(8, 12, 24, 0.8);
+    border: 1px solid rgba(0, 242, 254, 0.2);
+    color: #f3f4f6;
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s ease;
+  }
+  
+  .cyber-input:focus {
+    outline: none;
+    border-color: #00f2fe;
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.25);
+  }
+
+  /* Cyber button styles */
+  .cyber-btn {
+    position: relative;
+    background: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+    color: #030712;
+    font-weight: 600;
+    font-family: 'Orbitron', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.07em;
+    padding: 0.6rem 1.5rem;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.2);
+    border: 1px solid rgba(0, 242, 254, 0.3);
+  }
+  
+  .cyber-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.5);
+    filter: brightness(1.1);
+  }
+  
+  .cyber-btn:active {
+    transform: translateY(1px);
+  }
+
+  .cyber-btn-secondary {
+    background: rgba(13, 20, 38, 0.8);
+    color: #00f2fe;
+    border: 1px solid rgba(0, 242, 254, 0.4);
+  }
+  
+  .cyber-btn-secondary:hover {
+    background: rgba(0, 242, 254, 0.15);
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.25);
+  }
+
+  /* Scanline effect for SOC dashboard */
+  .scanline {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .scanline::after {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 242, 254, 0.04) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    z-index: 10;
+    background-size: 100% 4px, 6px 100%;
+    pointer-events: none;
+  }
+  
+  /* Glowing elements */
+  .glow-text-cyan {
+    text-shadow: 0 0 8px rgba(0, 242, 254, 0.6);
+  }
+  .glow-text-green {
+    text-shadow: 0 0 8px rgba(5, 255, 192, 0.6);
+  }
+  .glow-text-red {
+    text-shadow: 0 0 8px rgba(255, 59, 48, 0.8);
+  }
+}
+
+/* Animations */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.7; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s infinite ease-in-out;
+}
+
+@keyframes scan-up {
+  0% { transform: translateY(100%); }
+  100% { transform: translateY(-100%); }
+}
+
+.animate-scan-up {
+  animation: scan-up 2s linear infinite;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #060913;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 242, 254, 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 242, 254, 0.4);
+}
